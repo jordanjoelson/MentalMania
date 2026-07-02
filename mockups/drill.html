@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentalMania — Percentages Game (mockup)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #FAF9F6;
+            --bg-grid: #EDEAE3;
+            --primary-yellow: #E6C36B;
+            --primary-pink: #E8887A;
+            --accent-teal: #6BA9A0;
+            --outline: #3A3A44;
+            --white: #FFFFFF;
+            --radius-lg: 28px;
+            --radius-md: 16px;
+            --border-width: 3px;
+            --font-main: 'Fredoka', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-canvas);
+            color: var(--outline);
+            min-height: 100vh;
+            display: flex; justify-content: center;
+            padding: 18px;
+        }
+        .game {
+            width: 100%; max-width: 560px;
+            display: flex; flex-direction: column;
+            min-height: calc(100vh - 36px);
+        }
+
+        /* ---------- compact game HUD ---------- */
+        .hud {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 8px;
+        }
+        .quit {
+            width: 46px; height: 46px; flex: none;
+            border: var(--border-width) solid var(--outline); border-radius: 50%;
+            background: var(--white); color: var(--outline);
+            font-family: inherit; font-size: 20px; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            transition: transform .08s ease;
+        }
+        .quit:active { transform: translateY(2px); }
+
+        .timer {
+            font-weight: 600; font-size: 20px; color: var(--outline);
+            background: var(--white);
+            border: var(--border-width) solid var(--outline);
+            border-radius: 999px; padding: 7px 18px;
+        }
+        .lives { display: flex; gap: 8px; margin-left: auto; }
+        .life {
+            width: 16px; height: 16px; border-radius: 50%;
+            background: var(--accent-teal); border: var(--border-width) solid var(--outline);
+            transition: background .15s ease;
+        }
+        .life.empty { background: var(--bg-grid); }
+
+        /* progress bar for the session */
+        .track {
+            height: 12px; border: var(--border-width) solid var(--outline);
+            border-radius: 999px; background: var(--white); overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .fill { height: 100%; width: 15%; background: var(--accent-teal); transition: width .3s ease; }
+
+        /* ---------- the stage: problem is the star ---------- */
+        /* the stage is an arena, not a pressable card:
+           no weighted bottom, a soft focus tint + inner glow */
+        .stage {
+            flex: 1;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            background:
+                radial-gradient(120% 90% at 50% 30%, #FFFFFF 0%, #FBF6EC 100%);
+            border: var(--border-width) solid var(--outline);
+            border-radius: 30px;
+            padding: 36px 24px;
+            box-shadow: inset 0 3px 0 rgba(255,255,255,.7), inset 0 -14px 30px rgba(58,58,68,.05);
+            transition: background .25s ease;
+        }
+        .qnum {
+            font-size: 14px; text-transform: uppercase; letter-spacing: 1px;
+            font-weight: 600; color: var(--primary-pink); margin-bottom: 18px;
+        }
+        .problem {
+            font-size: 76px; font-weight: 600; line-height: 1.05;
+            letter-spacing: -2px; margin-bottom: 34px;
+        }
+        .problem .op { color: var(--primary-pink); }
+
+        input[type="number"] {
+            width: 300px; max-width: 100%; height: 104px;
+            border: var(--border-width) solid var(--outline);
+            border-radius: var(--radius-md);
+            font-family: var(--font-main);
+            font-size: 66px; font-weight: 600; text-align: center;
+            color: var(--accent-teal); background: var(--bg-canvas);
+            outline: none; transition: transform .1s ease;
+            -moz-appearance: textfield;
+        }
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"]:focus { transform: scale(1.02); }
+
+        .hint { margin-top: 20px; min-height: 22px; font-size: 16px; font-weight: 500; color: var(--accent-teal); }
+        .hint b { color: var(--outline); }
+
+        /* ---------- actions pinned below the stage ---------- */
+        .actions { display: flex; gap: 14px; margin-top: 18px; }
+        .btn {
+            flex: 1;
+            border: var(--border-width) solid var(--outline);
+            border-bottom-width: 8px; border-radius: var(--radius-md);
+            font-family: inherit; font-weight: 600; font-size: 19px;
+            padding: 16px; cursor: pointer;
+            transition: transform .1s ease, border-bottom-width .1s ease;
+        }
+        .btn:active { transform: translateY(4px); border-bottom-width: 4px; }
+        .btn-primary { background: var(--primary-pink); color: var(--outline); flex: 2; }
+        .btn-ghost { background: var(--white); color: var(--outline); }
+
+        @media (max-width: 480px) {
+            .problem { font-size: 54px; }
+            input[type="number"] { height: 88px; font-size: 52px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="game">
+        <div class="hud">
+            <a href="topic.html"><button class="quit" aria-label="Quit">&larr;</button></a>
+            <div class="timer" id="timer">0:57</div>
+            <div class="lives" id="lives">
+                <span class="life"></span><span class="life"></span><span class="life"></span>
+            </div>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <main class="stage" id="stage">
+            <div class="qnum">Problem <span id="problemNumber">1</span> of 20</div>
+            <div class="problem">
+                <span id="pct">15</span><span class="op">%</span>
+                <span class="op">of</span>
+                <span id="base">80</span>
+                <span class="op">=</span>
+            </div>
+            <input type="number" id="answerInput" placeholder="?" autofocus autocomplete="off" step="any">
+            <div class="hint" id="hint"></div>
+        </main>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="checkAnswer()">Submit</button>
+            <button class="btn btn-ghost" onclick="skip()">Skip</button>
+        </div>
+    </div>
+
+    <script>
+        const PCTS = [5, 10, 15, 20, 25, 30, 40, 50, 75];
+        const HINTS = {
+            10: p => `<b>10% anchor:</b> 10% of ${p.base} is ${p.base/10}.`,
+            5:  p => `<b>Halve it:</b> 5% is half of 10% (${p.base/10}) → ${p.base/20}.`,
+            15: p => `<b>Build it:</b> 10% (${p.base/10}) + 5% (${p.base/20}).`,
+            25: p => `<b>Quarter:</b> 25% is just ${p.base} ÷ 4.`,
+            50: p => `<b>Half:</b> 50% is ${p.base} ÷ 2.`,
+            20: p => `<b>Fifth:</b> 20% is ${p.base} ÷ 5, or double 10%.`,
+            75: p => `<b>Three quarters:</b> 25% (${p.base/4}) × 3.`,
+        };
+
+        let current = { pct: 15, base: 80, answer: 12 };
+        let stats = { correct: 0, total: 0, streak: 0, problemNum: 1, lives: 3, target: 20 };
+
+        const pctEl = document.getElementById('pct');
+        const baseEl = document.getElementById('base');
+        const inputEl = document.getElementById('answerInput');
+        const stageEl = document.getElementById('stage');
+        const hintEl = document.getElementById('hint');
+        const fillEl = document.getElementById('fill');
+
+        function generateProblem() {
+            const pct = PCTS[Math.floor(Math.random() * PCTS.length)];
+            const base = (Math.floor(Math.random() * 19) + 2) * 10;
+            current = { pct, base, answer: +(pct * base / 100).toFixed(2) };
+            pctEl.innerText = pct;
+            baseEl.innerText = base;
+            inputEl.value = '';
+            hintEl.innerHTML = '';
+            inputEl.focus();
+        }
+
+        function advance() {
+            stats.problemNum++;
+            document.getElementById('problemNumber').innerText = Math.min(stats.problemNum, stats.target);
+            fillEl.style.width = Math.min(100, (stats.problemNum - 1) / stats.target * 100) + '%';
+            generateProblem();
+        }
+
+        function checkAnswer() {
+            const userVal = parseFloat(inputEl.value);
+            if (isNaN(userVal)) return;
+            stats.total++;
+            if (Math.abs(userVal - current.answer) < 0.001) {
+                stats.correct++; stats.streak++;
+                flash(true);
+                advance();
+            } else {
+                stats.streak = 0;
+                if (stats.lives > 0) stats.lives--;
+                flash(false);
+                showHint();
+                inputEl.select();
+            }
+            updateHud();
+        }
+
+        function skip() { stats.total++; stats.streak = 0; advance(); updateHud(); }
+
+        function showHint() {
+            const fn = HINTS[current.pct];
+            hintEl.innerHTML = fn ? fn(current)
+                : `<b>Answer:</b> ${current.pct}% of ${current.base} = ${current.answer}.`;
+        }
+
+        function flash(ok) {
+            stageEl.style.background = ok ? '#EAF2EF' : '#F7E3DE';
+            setTimeout(() => { stageEl.style.background = ''; }, 250);
+        }
+
+        function updateHud() {
+            document.querySelectorAll('.life').forEach((l, i) => {
+                l.classList.toggle('empty', i >= stats.lives);
+            });
+        }
+
+        inputEl.addEventListener('keypress', e => { if (e.key === 'Enter') checkAnswer(); });
+        generateProblem();
+        updateHud();
+    </script>
+</body>
+</html>

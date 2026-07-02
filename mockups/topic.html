@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentalMania — Percentages (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-canvas: #FAF9F6;
+    --bg-grid: #EDEAE3;
+    --primary-yellow: #E6C36B;
+    --primary-pink: #E8887A;
+    --accent-teal: #6BA9A0;
+    --accent-lilac: #9E8FC2;
+    --outline: #3A3A44;
+    --white: #FFFFFF;
+    --radius-md: 18px;
+    --border-width: 3px;
+    --font-main: 'Fredoka', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: var(--font-main); background: var(--bg-canvas); color: var(--outline);
+    min-height: 100vh; display: flex; justify-content: center; padding: 24px 20px 60px;
+  }
+  .app { width: 100%; max-width: 480px; }
+
+  .head { display: flex; align-items: center; gap: 14px; margin: 8px 0 6px; }
+  .back {
+    width: 50px; height: 50px; flex: none;
+    border: var(--border-width) solid var(--outline); border-radius: 50%;
+    background: var(--white); color: var(--outline);
+    font-size: 22px; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: transform .08s ease;
+  }
+  .back:active { transform: translateY(2px); }
+  .title { font-size: 32px; font-weight: 700; }
+  .intro { opacity: .7; font-weight: 500; font-size: 16px; margin: 0 4px 28px 66px; }
+
+  .section-label {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--outline); opacity: .55; margin: 26px 4px 14px;
+  }
+  .ico { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .ico svg { width: 26px; height: 26px; }
+
+  /* ---------- Learn (docs) cards ---------- */
+  .doc {
+    background: var(--white);
+    border: var(--border-width) solid var(--outline);
+    border-bottom-width: 8px; border-radius: var(--radius-md);
+    padding: 18px 20px; margin-bottom: 16px;
+  }
+  .doc h3 { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+  .doc p { font-size: 15px; font-weight: 400; line-height: 1.45; opacity: .85; }
+  .doc .ex {
+    display: inline-block; margin-top: 10px; padding: 6px 12px;
+    background: var(--bg-grid); border-radius: 10px; font-weight: 500; font-size: 14px;
+  }
+  .doc .watch {
+    display: inline-block; margin-top: 12px; margin-left: 10px;
+    color: var(--accent-teal); font-weight: 600; font-size: 14px;
+    text-decoration: none; border-bottom: 2px solid var(--accent-teal);
+  }
+
+  /* ---------- Play (games) ---------- */
+  .game {
+    width: 100%; text-align: left;
+    border: var(--border-width) solid var(--outline);
+    border-bottom-width: 9px; border-radius: var(--radius-md);
+    padding: 20px 22px; margin-bottom: 16px;
+    font-family: inherit; color: var(--outline); cursor: pointer;
+    background: transparent;
+    display: flex; align-items: center; gap: 15px;
+    transition: transform .08s ease, border-bottom-width .08s ease;
+  }
+  .game:active { transform: translateY(6px); border-bottom-width: 4px; }
+  .game .name { font-size: 21px; font-weight: 600; }
+  .game .desc { display: block; font-size: 13px; font-weight: 500; opacity: .75; margin-top: 2px; }
+  .game .go { margin-left: auto; font-size: 26px; }
+  /* one primary action (coral); the rest are secondary outlines */
+  .game.primary { background: var(--primary-pink); }
+  .game .rec {
+    margin-left: auto; font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .5px; background: var(--white); color: var(--outline);
+    border: 2px solid var(--outline); border-radius: 999px; padding: 3px 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="head">
+      <a href="math-hub.html"><button class="back" aria-label="Back">&larr;</button></a>
+      <div class="title">Percentages</div>
+    </div>
+    <p class="intro">Learn the shortcuts first, then drill them fast. Anything you can do to 10% you can build the rest from.</p>
+
+    <div class="section-label">Learn — the shortcuts</div>
+
+    <div class="doc">
+      <h3>The 10% anchor</h3>
+      <p>10% is just the number with the decimal moved one place. Build any percentage out of 10%, 5% and 1% chunks.</p>
+      <span class="ex">35% of 80 = 8 + 8 + 8 + 4 = 28</span>
+      <a class="watch" href="#">Watch &rsaquo;</a>
+    </div>
+
+    <div class="doc">
+      <h3>The swap trick</h3>
+      <p>x% of y is the same as y% of x. Flip it whenever the other way is easier.</p>
+      <span class="ex">4% of 75 = 75% of 4 = 3</span>
+      <a class="watch" href="#">Watch &rsaquo;</a>
+    </div>
+
+    <div class="doc">
+      <h3>Halve and halve again</h3>
+      <p>5% is half of 10%. 2.5% is half of that. Great for tips and quick discounts.</p>
+      <span class="ex">5% of 240 = half of 24 = 12</span>
+      <a class="watch" href="#">Watch &rsaquo;</a>
+    </div>
+
+    <div class="section-label">Play — pick a game</div>
+
+    <a href="drill.html" style="text-decoration:none">
+      <button class="game primary">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <span><span class="name">Sprint</span><span class="desc">As many as you can in 60 seconds</span></span>
+        <span class="rec">Popular</span>
+      </button>
+    </a>
+    <a href="drill.html" style="text-decoration:none">
+      <button class="game">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/><line x1="5" y1="21" x2="5" y2="14"/></svg></span>
+        <span><span class="name">Marathon</span><span class="desc">20 problems, beat your best time</span></span>
+        <span class="go">&rarr;</span>
+      </button>
+    </a>
+    <a href="drill.html" style="text-decoration:none">
+      <button class="game">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></span>
+        <span><span class="name">Focused drills</span><span class="desc">Target one shortcut at a time</span></span>
+        <span class="go">&rarr;</span>
+      </button>
+    </a>
+  </div>
+</body>
+</html>
